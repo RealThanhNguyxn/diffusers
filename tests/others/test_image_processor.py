@@ -68,6 +68,14 @@ class TestImageProcessor:
                 f"decoded output does not match input for output_type {output_type}"
             )
 
+    def test_preprocess_2d_tensor(self):
+        image_processor = VaeImageProcessor(vae_scale_factor=1)
+        image = torch.linspace(0, 1, 35).reshape(5, 7)
+
+        processed = image_processor.preprocess(image)
+
+        torch.testing.assert_close(processed, (2 * image - 1)[None, None])
+
     def test_vae_image_processor_np(self):
         image_processor = VaeImageProcessor(do_resize=False, do_normalize=True)
         input_np = self.dummy_sample.cpu().numpy().transpose(0, 2, 3, 1)
